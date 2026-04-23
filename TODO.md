@@ -25,14 +25,14 @@ Effort uses rough ranges:
 - [x] Add country detail panel shell (mobile bottom sheet + desktop side panel). *(Shell implemented)*
 
 ## Phase 3 - Trip Management (L)
-- [ ] Build country search autocomplete (valid country names only).
-- [ ] Build Add Trip form with validation:
+- [x] Build country search autocomplete (valid country names only).
+- [x] Build Add Trip form with validation:
   - country required
   - start date required
   - end date >= start date
   - rating in 1-5 if provided
-- [ ] Allow multi-trip entries per country.
-- [ ] Persist trips and render trip history in country detail view.
+- [x] Allow multi-trip entries per country.
+- [x] Persist trips and render trip history in country detail view.
 - [ ] Add trip delete/edit interactions (optional in MVP, recommended).
 
 ## Phase 4 - Progress Tracking (M)

@@ -5,6 +5,7 @@ import type { TripEntry } from "../../domain/models/trip-entry";
 interface CountryDetailPanelProps {
   selectedCountryCode?: CountryCode;
   trips: TripEntry[];
+  onAddTripClick: () => void;
 }
 
 function formatDate(date: string | undefined): string {
@@ -16,7 +17,11 @@ function formatDate(date: string | undefined): string {
   return formatted === "Invalid Date" ? date : formatted;
 }
 
-export function CountryDetailPanel({ selectedCountryCode, trips }: CountryDetailPanelProps) {
+export function CountryDetailPanel({
+  selectedCountryCode,
+  trips,
+  onAddTripClick,
+}: CountryDetailPanelProps) {
   if (!selectedCountryCode) {
     return (
       <aside className="detail-panel">
@@ -63,13 +68,33 @@ export function CountryDetailPanel({ selectedCountryCode, trips }: CountryDetail
               <span>Most recent trip</span>
             </div>
           </div>
-          <p>Full trip history UI will be added in the Trip phase.</p>
+          <h3>Trip History</h3>
+          <ul className="trip-history">
+            {[...countryTrips]
+              .sort((a, b) => new Date(b.startDate).getTime() - new Date(a.startDate).getTime())
+              .map((trip) => (
+                <li key={trip.id}>
+                  <div>
+                    <strong>
+                      {formatDate(trip.startDate)} - {formatDate(trip.endDate)}
+                    </strong>
+                    <span>Rating: {trip.rating ?? "-"}</span>
+                  </div>
+                  {trip.notes && <p>{trip.notes}</p>}
+                </li>
+              ))}
+          </ul>
+          <button type="button" onClick={onAddTripClick}>
+            Add another trip
+          </button>
         </>
       ) : (
         <>
           <p>This country is not marked as visited yet.</p>
           <div className="detail-panel__actions">
-            <button type="button">Mark as visited</button>
+            <button type="button" onClick={onAddTripClick}>
+              Mark as visited
+            </button>
             <button type="button">Add to wishlist</button>
           </div>
         </>
