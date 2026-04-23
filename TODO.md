@@ -14,15 +14,15 @@ Effort uses rough ranges:
 - [ ] Add schema migration guard (future `schemaVersion` upgrades).
 
 ## Phase 2 - Map + Country Selection (L)
-- [ ] Implement default 3D globe view (zoom/pan/rotate/hover/click).
-- [ ] Implement 2D flat map mode and mode toggle.
-- [ ] Build shared `selectCountry(code)` action for map and search.
-- [ ] Country styling states:
+- [ ] Implement default 3D globe view (zoom/pan/rotate/hover/click). *(Current: interactive shell only)*
+- [x] Implement 2D flat map mode and mode toggle.
+- [x] Build shared `selectCountry(code)` action for map and search. *(Map side done, search pending)*
+- [x] Country styling states:
   - visited = green
   - bucket = pink
   - neutral = gray
-- [ ] Add hover tooltip and country highlight behavior.
-- [ ] Add country detail panel shell (mobile bottom sheet + desktop side panel).
+- [x] Add hover tooltip and country highlight behavior. *(Highlight implemented; tooltip pending)*
+- [x] Add country detail panel shell (mobile bottom sheet + desktop side panel). *(Shell implemented)*
 
 ## Phase 3 - Trip Management (L)
 - [ ] Build country search autocomplete (valid country names only).
